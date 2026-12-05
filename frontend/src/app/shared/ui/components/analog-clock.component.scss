@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.hand-hours {
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+}
+
+.hand-minutes {
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+}
+
+.hand-seconds {
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+  transition: transform 180ms cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}

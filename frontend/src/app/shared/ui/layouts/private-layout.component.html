@@ -1,0 +1,451 @@
+<!-- =========================================================================
+     CADRE GLOBAL PRIVÉ UNIFIÉ REVGET (Fenêtre Fixe Desktop + Scroll Interne)
+     Les grands bords arrondis (rounded-[36px]) restent en permanence visibles.
+     Le contenu défile exclusivement à l'intérieur de la zone droite (<main>).
+     L'Administration s'intègre directement comme sections normales de la session.
+     ========================================================================= -->
+<div class="min-h-dvh lg:h-dvh bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 p-2 sm:p-3 lg:p-4 transition-colors duration-200 flex flex-col">
+
+  <!-- FENÊTRE APPLICATIVE UNIFIÉE PLEINE LARGEUR (Grands bords visibles sur tout écran) -->
+  <div class="flex-1 w-full mx-auto rounded-[28px] lg:rounded-[32px] bg-[#FAF9F7] dark:bg-[#161618] border border-neutral-300/80 dark:border-neutral-700/80 shadow-xl flex flex-col lg:flex-row lg:h-full lg:overflow-hidden transition-colors duration-200">
+
+    <!-- =========================================================================
+         1. SIDEBAR INTÉGRÉE GAUCHE (DESKTOP) — Soudée sur 100% de la hauteur
+         ========================================================================= -->
+    <aside
+      class="hidden lg:flex flex-col justify-between shrink-0 bg-white dark:bg-[#1C1C20] border-r border-neutral-200/80 dark:border-neutral-800 py-7 px-5 select-none transition-all duration-300 ease-in-out z-30 lg:h-full lg:overflow-y-auto custom-scrollbar"
+      [class.w-72]="!isSidebarCollapsed()"
+      [class.w-22]="isSidebarCollapsed()"
+      aria-label="Navigation latérale"
+    >
+      <!-- TOP : Logo SVG Officiel + Bouton Repli + Navigation Unifiée -->
+      <div class="flex flex-col gap-6 w-full">
+
+        <!-- Logo & Toggle Repli -->
+        <div class="flex items-center px-1" [class.justify-between]="!isSidebarCollapsed()" [class.justify-center]="isSidebarCollapsed()">
+          @if (!isSidebarCollapsed()) {
+            <a routerLink="/dashboard" class="flex items-center group" aria-label="REVGET - Accueil">
+              <app-brand-logo className="group-hover:opacity-90 transition-opacity scale-95 origin-left" />
+            </a>
+          }
+          <button
+            type="button"
+            (click)="toggleSidebar()"
+            [title]="isSidebarCollapsed() ? 'Agrandir le menu' : 'Replier le menu'"
+            class="flex size-8 items-center justify-center rounded-xl bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-all cursor-pointer shrink-0"
+          >
+            <svg
+              class="size-4 transition-transform duration-300"
+              [class.rotate-180]="isSidebarCollapsed()"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Section Étudiant -->
+        <div class="space-y-1.5">
+          @if (!isSidebarCollapsed()) {
+            <span class="block px-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+              Espace Étude
+            </span>
+          }
+
+          <nav class="flex flex-col gap-2 w-full" aria-label="Menu principal">
+
+            <!-- 1. Tableau de bord -->
+            <a
+              routerLink="/dashboard"
+              routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm"
+              [routerLinkActiveOptions]="{ exact: true }"
+              title="Tableau de bord"
+              class="relative flex items-center rounded-2xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all cursor-pointer group"
+              [class.px-4]="!isSidebarCollapsed()"
+              [class.py-3]="!isSidebarCollapsed()"
+              [class.gap-3.5]="!isSidebarCollapsed()"
+              [class.justify-center]="isSidebarCollapsed()"
+              [class.size-12]="isSidebarCollapsed()"
+              [class.mx-auto]="isSidebarCollapsed()"
+            >
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+              </svg>
+              @if (!isSidebarCollapsed()) {
+                <span class="text-sm font-bold truncate">Tableau de bord</span>
+              }
+            </a>
+
+            <!-- 2. Mes Cours & Documents -->
+            <a
+              routerLink="/courses"
+              routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm"
+              title="Mes Cours & Documents"
+              class="relative flex items-center rounded-2xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all cursor-pointer group"
+              [class.px-4]="!isSidebarCollapsed()"
+              [class.py-3]="!isSidebarCollapsed()"
+              [class.gap-3.5]="!isSidebarCollapsed()"
+              [class.justify-center]="isSidebarCollapsed()"
+              [class.size-12]="isSidebarCollapsed()"
+              [class.mx-auto]="isSidebarCollapsed()"
+            >
+              <div class="relative shrink-0">
+                <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
+                @if (isSidebarCollapsed()) {
+                  <span class="absolute -top-1 -right-1 size-2 rounded-full bg-orange-500 ring-2 ring-white dark:ring-[#1C1C20]"></span>
+                }
+              </div>
+              @if (!isSidebarCollapsed()) {
+                <div class="flex items-center justify-between flex-1 min-w-0">
+                  <span class="text-sm font-bold truncate">Mes Cours</span>
+                  <span class="size-2 rounded-full bg-orange-500 shrink-0" title="Module principal"></span>
+                </div>
+              }
+            </a>
+
+            <!-- 3. Mes Révisions & Quiz -->
+            <a
+              routerLink="/quiz"
+              routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm"
+              title="Mes Révisions & Quiz"
+              class="relative flex items-center rounded-2xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all cursor-pointer group"
+              [class.px-4]="!isSidebarCollapsed()"
+              [class.py-3]="!isSidebarCollapsed()"
+              [class.gap-3.5]="!isSidebarCollapsed()"
+              [class.justify-center]="isSidebarCollapsed()"
+              [class.size-12]="isSidebarCollapsed()"
+              [class.mx-auto]="isSidebarCollapsed()"
+            >
+              <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+              @if (!isSidebarCollapsed()) {
+                <span class="text-sm font-bold truncate">Révisions & Quiz</span>
+              }
+            </a>
+
+            <!-- 4. Administration (Simple section cliquable qui bascule sur la sidebar Admin) -->
+            @if (authService.isAdmin()) {
+              <a
+                routerLink="/admin"
+                routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm"
+                title="Administration"
+                class="relative flex items-center rounded-2xl text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/70 transition-all cursor-pointer group"
+                [class.px-4]="!isSidebarCollapsed()"
+                [class.py-3]="!isSidebarCollapsed()"
+                [class.gap-3.5]="!isSidebarCollapsed()"
+                [class.justify-center]="isSidebarCollapsed()"
+                [class.size-12]="isSidebarCollapsed()"
+                [class.mx-auto]="isSidebarCollapsed()"
+              >
+                <svg class="size-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                @if (!isSidebarCollapsed()) {
+                  <span class="text-sm font-bold truncate">Administration</span>
+                }
+              </a>
+            }
+
+          </nav>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM : Capsule Session Actif + Déconnexion -->
+      <div class="flex flex-col gap-2.5 w-full pt-4">
+
+        @if (!isSidebarCollapsed()) {
+          <div class="rounded-2xl border border-neutral-200 dark:border-neutral-700/80 bg-neutral-50/80 dark:bg-neutral-800/40 p-3 space-y-1.5">
+            <span class="block text-[9px] font-bold uppercase tracking-widest text-neutral-400">
+              Session Active
+            </span>
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="flex size-7 shrink-0 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+                <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347" />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-neutral-900 dark:text-white truncate">
+                  Espace Étudiant
+                </p>
+                <p class="text-[10px] text-neutral-400 truncate">Niveau {{ user()?.currentLevel || 1 }} • Connecté</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <button
+          type="button"
+          (click)="authService.logout()"
+          title="Se déconnecter"
+          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-neutral-500 dark:text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer text-xs font-semibold"
+        >
+          <svg class="size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          @if (!isSidebarCollapsed()) {
+            <span>Déconnexion</span>
+          }
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- =========================================================================
+         2. PANNEAU PRINCIPAL DROIT (En-tête Fixe + Zone Défilante Interne <main>)
+         ========================================================================= -->
+    <div class="flex-1 min-w-0 flex flex-col lg:h-full lg:overflow-hidden">
+
+      <!-- BARRE SUPÉRIEURE FIXE INTÉGRÉE AU WORKSPACE -->
+      <header class="shrink-0 flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-9 pt-4 sm:pt-5 lg:pt-6 pb-3.5 border-b border-neutral-200/60 dark:border-neutral-800/60 select-none z-20">
+
+        <!-- Gauche : Logo Mobile + Indicateur Contexte -->
+        <div class="flex items-center gap-3">
+          <a routerLink="/dashboard" class="lg:hidden flex items-center" aria-label="REVGET - Accueil">
+            <app-brand-logo className="scale-90 origin-left" />
+          </a>
+
+          <span class="hidden lg:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#202024] border border-neutral-200/80 dark:border-neutral-800 text-[11px] font-bold text-neutral-600 dark:text-neutral-300 shadow-2xs">
+            <span class="size-2 rounded-full" [class.bg-amber-500]="isAdminSectionActive()" [class.bg-orange-500]="!isAdminSectionActive()"></span>
+            <span>{{ isAdminSectionActive() ? 'Console Administration' : 'Plateforme IA de Révision' }}</span>
+          </span>
+        </div>
+
+        <!-- Droite : XP + Bouton Thème (prêt de la cloche) + Cloche Notifications + Profil -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+
+          <!-- Badge Gamification XP -->
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--brand-highlight-soft)] border border-[var(--brand-highlight)]/30 text-[var(--brand-highlight-text)] text-xs font-black">
+            <svg class="size-3.5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>{{ user()?.xpTotal || 0 }} XP</span>
+          </div>
+
+          <!-- Bouton Changement de Thème (Clair / Sombre) juste à côté de la cloche -->
+          <button
+            type="button"
+            (click)="uiState.toggleDarkMode()"
+            [title]="uiState.isDarkMode() ? 'Passer en mode clair' : 'Passer en mode sombre'"
+            aria-label="Changer de thème"
+            class="flex size-10 items-center justify-center rounded-full border border-neutral-200/90 dark:border-neutral-700/80 bg-white dark:bg-[#202024] text-neutral-600 dark:text-neutral-300 shadow-2xs hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            @if (uiState.isDarkMode()) {
+              <svg class="size-4.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            } @else {
+              <svg class="size-4.5 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+              </svg>
+            }
+          </button>
+
+          <!-- Cloche Notifications avec Dropdown -->
+          <div class="relative" id="notification-dropdown-wrapper">
+            <button
+              type="button"
+              (click)="toggleNotificationMenu($event)"
+              title="Notifications"
+              class="relative flex size-10 items-center justify-center rounded-full border border-neutral-200/90 dark:border-neutral-700/80 bg-white dark:bg-[#202024] text-neutral-600 dark:text-neutral-300 shadow-2xs hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+            >
+              <svg class="size-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+              @if (notificationService.unreadCount() > 0) {
+                <span class="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-[var(--brand-highlight)] text-[9px] font-black text-[var(--brand-highlight-text)] ring-2 ring-white dark:ring-[#161618] animate-pulse">
+                  {{ notificationService.unreadCount() }}
+                </span>
+              }
+            </button>
+
+            <!-- Dropdown Notifications -->
+            @if (isNotificationMenuOpen()) {
+              <div
+                class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1C1C20] shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-3"
+              >
+                <div class="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-neutral-900 dark:text-white">
+                      Notifications
+                    </h4>
+                    @if (notificationService.unreadCount() > 0) {
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">
+                        {{ notificationService.unreadCount() }} non-lue(s)
+                      </span>
+                    }
+                  </div>
+                  @if (notificationService.unreadCount() > 0) {
+                    <button
+                      type="button"
+                      (click)="markAllNotificationsRead()"
+                      class="text-[11px] font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+                    >
+                      Tout marquer comme lu
+                    </button>
+                  }
+                </div>
+
+                <div class="max-h-80 overflow-y-auto space-y-2 pr-1">
+                  @if (notificationService.notifications().length === 0) {
+                    <div class="py-8 text-center space-y-2">
+                      <div class="flex size-10 mx-auto items-center justify-center rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-400">
+                        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                        </svg>
+                      </div>
+                      <p class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+                        Aucune notification pour le moment.
+                      </p>
+                    </div>
+                  } @else {
+                    @for (notif of notificationService.notifications(); track notif.id) {
+                      <div
+                        class="p-3 rounded-xl border transition-all"
+                        [class.border-orange-500/30]="!notif.isRead"
+                        [class.bg-orange-500/5]="!notif.isRead"
+                        [class.dark:bg-orange-500/10]="!notif.isRead"
+                        [class.border-neutral-200]="notif.isRead"
+                        [class.dark:border-neutral-800]="notif.isRead"
+                        [class.bg-neutral-50/50]="notif.isRead"
+                        [class.dark:bg-neutral-900/40]="notif.isRead"
+                      >
+                        <div class="flex items-start gap-2.5">
+                          <div class="pt-1 shrink-0">
+                            @if (!notif.isRead) {
+                              <span class="block size-2 rounded-full bg-[var(--brand-highlight)]"></span>
+                            } @else {
+                              <span class="block size-2 rounded-full bg-neutral-300 dark:bg-neutral-700"></span>
+                            }
+                          </div>
+                          <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                              <h5 class="text-xs font-bold text-neutral-900 dark:text-white truncate">
+                                {{ notif.title }}
+                              </h5>
+                              <span class="text-[10px] text-neutral-400 shrink-0">
+                                {{ formatTimeAgo(notif.createdAt) }}
+                              </span>
+                            </div>
+                            <p class="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                              {{ notif.message }}
+                            </p>
+                            @if (notif.linkUrl) {
+                              <div class="pt-1.5">
+                                <button
+                                  type="button"
+                                  (click)="openNotification(notif)"
+                                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white text-[11px] font-bold shadow-2xs transition-all cursor-pointer"
+                                >
+                                  <span>Voir le quiz</span>
+                                  <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                  </svg>
+                                </button>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Bloc Profil Utilisateur Intégré -->
+          <div class="flex items-center gap-3 pl-1">
+            @if (user()?.avatarUrl) {
+              <img [src]="user()?.avatarUrl" [alt]="user()?.fullName" class="size-11 rounded-full object-cover ring-2 ring-white dark:ring-neutral-700 shadow-xs shrink-0" />
+            } @else {
+              <div class="flex size-11 items-center justify-center rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-sm font-black shadow-xs shrink-0">
+                {{ user()?.fullName?.charAt(0) || 'E' }}
+              </div>
+            }
+            <div class="hidden sm:block text-left leading-tight">
+              <p class="text-sm font-extrabold text-neutral-900 dark:text-white truncate max-w-[200px]">
+                {{ user()?.fullName || 'Étudiant' }}
+              </p>
+              <p class="text-[11px] font-medium text-neutral-400 truncate max-w-[200px]">
+                {{ authService.isAdmin() ? 'Administrateur' : 'Étudiant Universitaire' }}
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- ZONE DE CONTENU DÉFILABLE À L'INTÉRIEUR DU GRAND CONTENEUR -->
+      <main class="flex-1 min-w-0 lg:overflow-y-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-7 pb-24 lg:pb-10 custom-scrollbar animate-in fade-in duration-200">
+        <router-outlet></router-outlet>
+      </main>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       3. DOCK CAPSULE BASSE (MOBILE < lg)
+       ========================================================================= -->
+  <nav
+    class="fixed bottom-3 inset-x-3 sm:inset-x-8 h-16 rounded-[28px] bg-white/95 dark:bg-[#1C1C20]/95 backdrop-blur-md border border-neutral-300/80 dark:border-neutral-700/80 shadow-2xl flex items-center justify-around z-50 px-3 lg:hidden select-none"
+    aria-label="Navigation mobile"
+  >
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex size-11 items-center justify-center rounded-2xl text-neutral-500 dark:text-neutral-400 transition-all"
+      title="Tableau de bord"
+    >
+      <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+      </svg>
+    </a>
+
+    <a
+      routerLink="/courses"
+      routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs"
+      class="relative flex size-11 items-center justify-center rounded-2xl text-neutral-500 dark:text-neutral-400 transition-all"
+      title="Mes Cours"
+    >
+      <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+      </svg>
+      <span class="absolute top-2 right-2 size-1.5 rounded-full bg-orange-500"></span>
+    </a>
+
+    <a
+      routerLink="/quiz"
+      routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs"
+      class="flex size-11 items-center justify-center rounded-2xl text-neutral-500 dark:text-neutral-400 transition-all"
+      title="Révisions & Quiz"
+    >
+      <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+      </svg>
+    </a>
+
+    @if (authService.isAdmin()) {
+      <a
+        routerLink="/admin"
+        routerLinkActive="bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-xs"
+        class="flex size-11 items-center justify-center rounded-2xl text-neutral-500 dark:text-neutral-400 transition-all"
+        title="Administration"
+      >
+        <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+        </svg>
+      </a>
+    }
+  </nav>
+
+</div>

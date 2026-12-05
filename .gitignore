@@ -16,5 +16,18 @@ Thumbs.db
 # Private project context & assets
 template_assets/
 revget-context.md
+context.md
+AGENTS.md
+RECAP_SESSION_*.md
 PROJECT_STATUS.md
 *.pdf
+
+# Temporary preview screenshots & capture scripts
+/*.png
+/*.jpg
+frontend/scripts/capture-dashboard.js
+
+# Build & dependencies
+node_modules/
+frontend/dist/
+backend/target/

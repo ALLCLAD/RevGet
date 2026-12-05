@@ -9,4 +9,6 @@ export interface UserResponseDto {
   currentLevel: number;
   role: Role;
   createdAt: string;
+  remainingDailyGenerations?: number;
+  dailyLimit?: number;
 }

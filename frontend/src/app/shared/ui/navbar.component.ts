@@ -12,7 +12,7 @@ import { AuthService } from '../../core/auth/auth.service';
         <!-- Logo -->
         <a routerLink="/dashboard" class="flex items-center gap-2.5 text-xl font-bold text-white tracking-tight">
           <img src="icon.svg" alt="Revget Logo" class="w-8 h-8 rounded-lg shadow-sm" />
-          <span>Rev<span class="text-orange-400">.get()</span></span>
+          <span>REV<span class="text-[#FF5A1F]">GET</span></span>
         </a>
 
         <!-- Liens & Actions -->
@@ -22,20 +22,23 @@ import { AuthService } from '../../core/auth/auth.service';
             @if (authService.isAdmin()) {
               <a
                 routerLink="/admin"
-                routerLinkActive="bg-orange-500/20 text-orange-400 border-orange-500/40"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-orange-500/30 bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 transition-all shadow-xs"
+                routerLinkActive="bg-neutral-800 text-white border-neutral-700"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-neutral-700 bg-neutral-800 text-neutral-200 hover:bg-neutral-700 transition-all shadow-xs"
               >
-                <span>⚙️</span>
+                <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
                 <span>Backoffice</span>
               </a>
             }
 
             <!-- Profil utilisateur / XP -->
             <div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-neutral-800 border border-neutral-700/80 rounded-full text-xs text-neutral-300">
-              <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="inline-block w-2 h-2 rounded-full bg-neutral-100 animate-pulse"></span>
               <span class="font-medium">Niv. {{ user.currentLevel }}</span>
               <span class="text-neutral-500">|</span>
-              <span class="text-orange-400 font-semibold">{{ user.xpTotal }} XP</span>
+              <span class="text-neutral-300 font-semibold">{{ user.xpTotal }} XP</span>
             </div>
 
             <!-- Avatar & Nom -->
@@ -70,7 +73,7 @@ import { AuthService } from '../../core/auth/auth.service';
           } @else {
             <a
               routerLink="/login"
-              class="inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-orange-500 text-neutral-950 hover:bg-orange-400 transition"
+              class="inline-flex items-center justify-center px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-neutral-100 text-neutral-900 hover:bg-neutral-200 transition"
             >
               Connexion
             </a>

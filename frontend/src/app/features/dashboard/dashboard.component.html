@@ -1,0 +1,451 @@
+<div class="space-y-6 animate-in fade-in duration-200">
+
+  <!-- Carte repliable d'import QuickStart si activée -->
+  @if (showQuickStart()) {
+    <div class="animate-in fade-in duration-200">
+      <app-quick-start-card />
+    </div>
+  }
+
+  <!-- =========================================================================
+       STRUCTURE ASYMÉTRIQUE 2 COLONNES FIDÈLE AU MOCKUP RÉFÉRENCE ("JESSIKA")
+       Volet Gauche (65% / lg:col-span-8) : Accueil, Recherche, Mes Révisions, Heatmap
+       Volet Droit (35% / lg:col-span-4) : Focus Express, Aujourd'hui + Semaine + Carte Dorée
+       ========================================================================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- =======================================================================
+         VOLET GAUCHE (lg:col-span-8)
+         ======================================================================= -->
+    <section class="lg:col-span-8 space-y-6" aria-label="Espace de travail et révisions">
+
+      <!-- 1. Accueil Sobre & Punchy (Sans "Bonjour Nom !", fidèle au Mockup) -->
+      <div class="space-y-2">
+        <p class="text-xs sm:text-sm font-semibold text-neutral-400 dark:text-neutral-500">
+          Espace Révisions • {{ currentDate() }}
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white tracking-tight leading-snug">
+          @if (activeRevisionsCount() > 0) {
+            Vous avez <span class="text-[var(--brand-action)]">{{ activeRevisionsCount() }}</span> entraînements prêts aujourd'hui
+          } @else {
+            Prêt pour vos révisions universitaires
+          }
+        </h1>
+      </div>
+
+      <!-- 2. Champ de recherche unique gélule (Look "Search something..." du Mockup) -->
+      <div class="relative">
+        <svg class="size-5 absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <input
+          type="text"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Rechercher un cours, une notion ou un QCM..."
+          class="w-full pl-12 pr-5 py-4 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-[#1F1F23] text-sm text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 shadow-2xs transition-colors"
+        />
+      </div>
+
+      <!-- 3. Section "Mes entraînements" avec Onglets à soulignement doré (Look Mockup) -->
+      <div class="space-y-5 pt-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-xl font-black text-neutral-900 dark:text-white tracking-tight">
+            Mes entraînements
+          </h2>
+
+          <!-- Onglets : Récents, Aujourd'hui, À venir, Terminés -->
+          <div class="flex items-center gap-5 border-b border-neutral-200/80 dark:border-neutral-800 pb-1">
+            <button
+              type="button"
+              (click)="setActiveTab('RECENTS')"
+              class="pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 -mb-1.5"
+              [class.text-amber-600]="activeTab() === 'RECENTS'"
+              [class.dark:text-amber-400]="activeTab() === 'RECENTS'"
+              [class.border-[var(--brand-highlight)]]="activeTab() === 'RECENTS'"
+              [class.text-neutral-400]="activeTab() !== 'RECENTS'"
+              [class.border-transparent]="activeTab() !== 'RECENTS'"
+              [class.hover:text-neutral-800]="activeTab() !== 'RECENTS'"
+              [class.dark:hover:text-neutral-200]="activeTab() !== 'RECENTS'"
+            >
+              Récents
+            </button>
+
+            <button
+              type="button"
+              (click)="setActiveTab('TODAY')"
+              class="pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 -mb-1.5"
+              [class.text-amber-600]="activeTab() === 'TODAY'"
+              [class.dark:text-amber-400]="activeTab() === 'TODAY'"
+              [class.border-[var(--brand-highlight)]]="activeTab() === 'TODAY'"
+              [class.text-neutral-400]="activeTab() !== 'TODAY'"
+              [class.border-transparent]="activeTab() !== 'TODAY'"
+              [class.hover:text-neutral-800]="activeTab() !== 'TODAY'"
+              [class.dark:hover:text-neutral-200]="activeTab() !== 'TODAY'"
+            >
+              Aujourd'hui
+            </button>
+
+            <button
+              type="button"
+              (click)="setActiveTab('UPCOMING')"
+              class="pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 -mb-1.5"
+              [class.text-amber-600]="activeTab() === 'UPCOMING'"
+              [class.dark:text-amber-400]="activeTab() === 'UPCOMING'"
+              [class.border-[var(--brand-highlight)]]="activeTab() === 'UPCOMING'"
+              [class.text-neutral-400]="activeTab() !== 'UPCOMING'"
+              [class.border-transparent]="activeTab() !== 'UPCOMING'"
+              [class.hover:text-neutral-800]="activeTab() !== 'UPCOMING'"
+              [class.dark:hover:text-neutral-200]="activeTab() !== 'UPCOMING'"
+            >
+              À venir
+            </button>
+
+            <button
+              type="button"
+              (click)="setActiveTab('COMPLETED')"
+              class="pb-2 text-xs sm:text-sm font-bold transition-all cursor-pointer border-b-2 -mb-1.5"
+              [class.text-amber-600]="activeTab() === 'COMPLETED'"
+              [class.dark:text-amber-400]="activeTab() === 'COMPLETED'"
+              [class.border-[var(--brand-highlight)]]="activeTab() === 'COMPLETED'"
+              [class.text-neutral-400]="activeTab() !== 'COMPLETED'"
+              [class.border-transparent]="activeTab() !== 'COMPLETED'"
+              [class.hover:text-neutral-800]="activeTab() !== 'COMPLETED'"
+              [class.dark:hover:text-neutral-200]="activeTab() !== 'COMPLETED'"
+            >
+              Terminés
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Liste des Cartes de Révision (Pures surfaces blanches en thème clair — zéro carte noire) -->
+        <div class="space-y-4">
+          @if (filteredRevisions().length === 0) {
+            <div class="rounded-3xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-[#1F1F23] p-8 text-center space-y-3 shadow-xs">
+              <div class="flex size-12 mx-auto items-center justify-center rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+                <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+                Aucun entraînement dans cette section
+              </p>
+              <p class="text-xs text-neutral-500 max-w-sm mx-auto">
+                Déposez un support de cours ou des annales pour générer votre série de QCMs.
+              </p>
+              <div class="pt-2">
+                <button
+                  type="button"
+                  (click)="toggleQuickStart()"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                >
+                  <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  <span>Importer un cours</span>
+                </button>
+              </div>
+            </div>
+          } @else {
+            @for (rev of filteredRevisions(); track rev.id) {
+              <div class="group rounded-3xl border border-neutral-200/80 dark:border-neutral-700/80 bg-white dark:bg-[#18181B] p-6 sm:p-7 shadow-[0_6px_24px_-6px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-600 transition-all duration-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+
+                  <!-- Informations du cours -->
+                  <div class="space-y-3 min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-3.5 min-w-0">
+                        <!-- Icône Format Document -->
+                        <div
+                          class="flex size-11 shrink-0 items-center justify-center rounded-2xl border"
+                          [class.bg-red-500/10]="rev.originalName.toLowerCase().endsWith('.pdf')"
+                          [class.text-red-500]="rev.originalName.toLowerCase().endsWith('.pdf')"
+                          [class.border-red-500/20]="rev.originalName.toLowerCase().endsWith('.pdf')"
+                          [class.bg-blue-500/10]="rev.originalName.toLowerCase().endsWith('.docx')"
+                          [class.text-blue-500]="rev.originalName.toLowerCase().endsWith('.docx')"
+                          [class.border-blue-500/20]="rev.originalName.toLowerCase().endsWith('.docx')"
+                          [class.bg-amber-500/10]="!rev.originalName.toLowerCase().endsWith('.pdf') && !rev.originalName.toLowerCase().endsWith('.docx')"
+                          [class.text-amber-500]="!rev.originalName.toLowerCase().endsWith('.pdf') && !rev.originalName.toLowerCase().endsWith('.docx')"
+                          [class.border-amber-500/20]="!rev.originalName.toLowerCase().endsWith('.pdf') && !rev.originalName.toLowerCase().endsWith('.docx')"
+                        >
+                          <svg class="size-5.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                          </svg>
+                        </div>
+
+                        <div class="min-w-0">
+                          <h3 class="text-base sm:text-lg font-extrabold text-neutral-900 dark:text-white truncate" [title]="rev.title">
+                            {{ rev.title }}
+                          </h3>
+                          <p class="text-xs sm:text-sm text-neutral-400 truncate mt-0.5">
+                            Ajouté le {{ rev.dateStr }} • {{ rev.badgeLabel }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Jauge fine de progression (Style Mockup) -->
+                    <div class="space-y-1.5 max-w-lg pt-0.5">
+                      <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-neutral-500 dark:text-neutral-400">Progression</span>
+                        <span class="text-amber-600 dark:text-amber-400 font-mono">{{ rev.progressPercent }}%</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+                        <div
+                          class="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[var(--brand-highlight)] to-[var(--brand-action)]"
+                          [style.width.%]="rev.progressPercent"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Action Directe -->
+                  <div class="shrink-0 flex items-center gap-2 self-start sm:self-center">
+                    @if (rev.hasQuiz && rev.quizPublicId) {
+                      <a
+                        [routerLink]="['/quiz', rev.quizPublicId]"
+                        class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white text-xs font-bold shadow-sm active:scale-98 transition-all cursor-pointer"
+                      >
+                        <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 010 1.972l-11.54 6.347a1.125 1.125 0 01-1.667-.986V5.653z" />
+                        </svg>
+                        <span>Réviser</span>
+                      </a>
+                    } @else {
+                      <a
+                        [routerLink]="['/courses', rev.documentPublicId, 'generate']"
+                        class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs font-bold transition-all cursor-pointer"
+                      >
+                        <svg class="size-3.5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        <span>Générer QCM</span>
+                      </a>
+                    }
+                  </div>
+
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+      <!-- 5. Heatmap de régularité (12 semaines) -->
+      <div class="pt-1">
+        <app-activity-heatmap />
+      </div>
+
+    </section>
+
+    <!-- =======================================================================
+         VOLET DROIT (lg:col-span-4) : FOCUS EXPRESS & AGENDA DU JOUR
+         ======================================================================= -->
+    <aside class="lg:col-span-4 space-y-6" aria-label="Cockpit temporel et agenda">
+
+      <!-- 1. Widget "Session Focus Express" (Réplique exacte de "Project time tracker" du Mockup) -->
+      <div class="rounded-3xl border border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-[#1F1F23] p-5 shadow-[0_6px_24px_-6px_rgba(0,0,0,0.05)] space-y-4 select-none">
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-0.5 min-w-0">
+            <h3 class="text-sm font-extrabold text-neutral-900 dark:text-white truncate">
+              Session Focus Express
+            </h3>
+            <p class="text-xs text-neutral-400 truncate">
+              {{ focusIsRunning() ? 'Chronomètre actif' : 'Démarrez votre séance' }}
+            </p>
+          </div>
+
+          <!-- Bouton Play Carré Arrondi Orange d'Action -->
+          <button
+            type="button"
+            (click)="toggleFocusExpress()"
+            [title]="focusIsRunning() ? 'Mettre en pause' : 'Démarrer la session'"
+            class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white shadow-md transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            @if (focusIsRunning()) {
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+              </svg>
+            } @else {
+              <svg class="size-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14.72a1 1 0 001.5.86l11-7.36a1 1 0 000-1.72l-11-7.36a1 1 0 00-1.5.86z"/>
+              </svg>
+            }
+          </button>
+        </div>
+
+        <!-- Décompte & Sélection rapide (15m / 20m / 30m) -->
+        <div class="flex items-center justify-between pt-3 border-t border-neutral-100 dark:border-neutral-800">
+          <span class="text-2xl font-black font-mono tracking-tight text-neutral-900 dark:text-white tabular-nums">
+            {{ focusTimerFormatted() }}
+          </span>
+
+          <div class="flex items-center gap-1">
+            @for (m of [15, 20, 30]; track m) {
+              <button
+                type="button"
+                (click)="setFocusDuration(m)"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold transition-all cursor-pointer"
+                [class.bg-neutral-900]="focusDurationMinutes() === m"
+                [class.text-white]="focusDurationMinutes() === m"
+                [class.dark:bg-white]="focusDurationMinutes() === m"
+                [class.dark:text-neutral-900]="focusDurationMinutes() === m"
+                [class.bg-neutral-100]="focusDurationMinutes() !== m"
+                [class.dark:bg-neutral-800]="focusDurationMinutes() !== m"
+                [class.text-neutral-600]="focusDurationMinutes() !== m"
+                [class.dark:text-neutral-400]="focusDurationMinutes() !== m"
+              >
+                {{ m }}m
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Bloc "Aujourd'hui" & Semaine Académique (Réplique fidèle de "Today" + "+ Add task" + Carte Dorée) -->
+      <div class="rounded-3xl border border-neutral-200/70 dark:border-neutral-800 bg-white dark:bg-[#1F1F23] p-5 sm:p-6 shadow-[0_6px_24px_-6px_rgba(0,0,0,0.05)] space-y-5 select-none">
+
+        <!-- En-tête Date + Bouton "+ Nouveau cours" -->
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-medium text-neutral-400 capitalize">{{ currentDate() }}</p>
+            <h3 class="text-xl font-black text-neutral-900 dark:text-white tracking-tight">Aujourd'hui</h3>
+          </div>
+
+          <button
+            type="button"
+            (click)="toggleQuickStart()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-bold shadow-xs hover:opacity-90 transition-all cursor-pointer shrink-0"
+          >
+            <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>{{ showQuickStart() ? 'Fermer' : 'Ajouter cours' }}</span>
+          </button>
+        </div>
+
+        <!-- Bandeau Horizontal des 7 Jours -->
+        <div class="grid grid-cols-7 gap-1 text-center pt-1">
+          @for (d of currentWeekDays(); track d.dateStr) {
+            <button
+              type="button"
+              (click)="selectWeekDay(d.dateStr)"
+              class="flex flex-col items-center py-2 px-1 rounded-2xl transition-all cursor-pointer"
+              [class.bg-amber-500/15]="d.isToday"
+              [class.text-amber-700]="d.isToday"
+              [class.dark:text-amber-400]="d.isToday"
+              [class.hover:bg-neutral-100]="!d.isToday"
+              [class.dark:hover:bg-neutral-800]="!d.isToday"
+            >
+              <span class="text-[10px] font-semibold" [class.text-amber-600]="d.isToday" [class.text-neutral-400]="!d.isToday">
+                {{ d.name }}
+              </span>
+              <span class="text-xs font-black mt-1" [class.text-amber-700]="d.isToday" [class.dark:text-amber-300]="d.isToday" [class.text-neutral-800]="!d.isToday" [class.dark:text-neutral-200]="!d.isToday">
+                {{ d.dayNumber }}
+              </span>
+              @if (d.isExamDay) {
+                <span class="mt-1 size-1 rounded-full bg-orange-500"></span>
+              } @else if (d.isToday) {
+                <span class="mt-1 size-1 rounded-full bg-amber-500"></span>
+              } @else {
+                <span class="mt-1 size-1 rounded-full bg-transparent"></span>
+              }
+            </button>
+          }
+        </div>
+
+        <!-- Timeline verticale avec Carte Dorée Prioritaire (Look "Meeting" du Mockup) -->
+        <div class="relative pl-5 space-y-4 border-l-2 border-amber-400/50 ml-2">
+
+          <!-- Point actif sur la ligne temporelle -->
+          <span class="absolute -left-[7px] top-4 size-3 rounded-full bg-amber-400 ring-4 ring-white dark:ring-[#1F1F23]"></span>
+
+          <!-- Carte Événement Dorée ("Partiels Semestre 1") -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-400 dark:from-amber-400 dark:to-amber-500 text-neutral-950 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black tracking-tight">Partiels • J-14</span>
+              <span class="text-[11px] font-bold font-mono opacity-80">09:00</span>
+            </div>
+            <p class="text-[11px] font-medium text-neutral-900/85 leading-snug">
+              Épreuve cible : consolidez 20 QCMs sur vos notions prioritaires.
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/10">Objectif : 85%</span>
+              <button
+                type="button"
+                (click)="launchFirstAvailableQuiz()"
+                title="Démarrer une session maintenant"
+                class="flex size-8 items-center justify-center rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 transition-colors shadow-2xs cursor-pointer"
+              >
+                <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Second point sur la ligne temporelle : Objectif quotidien -->
+          <div class="relative pt-1 space-y-2">
+            <span class="absolute -left-[25px] top-2 size-2 rounded-full bg-neutral-300 dark:bg-neutral-600"></span>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-neutral-800 dark:text-neutral-200">Objectif quotidien</span>
+              <span class="font-mono text-[11px] font-bold text-neutral-500">{{ todayQuestionsAnswered() }} / {{ todayQuestionsTarget() }} QCMs</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
+              <div
+                class="h-full rounded-full bg-gradient-to-r from-[var(--brand-highlight)] to-[var(--brand-action)] transition-all duration-500"
+                [style.width.%]="dailyGoalPercent()"
+              ></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- =========================================================================
+       TOAST FLOTTANT : NOTIFICATION DE GÉNÉRATION EN ARRIÈRE-PLAN
+       ========================================================================= -->
+  @if (showBgToast()) {
+    <div
+      class="fixed bottom-6 right-6 max-w-sm rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300 space-y-2 select-none"
+    >
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex size-8 shrink-0 items-center justify-center rounded-xl bg-orange-500/20 text-orange-500 dark:text-orange-400 border border-orange-500/30">
+            <svg class="size-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-neutral-900 dark:text-white">
+              Génération en cours en tâche de fond
+            </h4>
+            <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-2">
+              Pour : <strong class="text-neutral-800 dark:text-neutral-200">{{ bgDocTitle() }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          (click)="closeBgToast()"
+          class="text-neutral-400 hover:text-neutral-700 dark:hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-[10px] text-neutral-500 dark:text-neutral-400">
+        Vous serez notifié via la cloche dès que vos QCMs seront prêts.
+      </p>
+    </div>
+  }
+
+</div>

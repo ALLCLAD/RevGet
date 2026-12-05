@@ -1,0 +1,665 @@
+<div class="max-w-5xl mx-auto space-y-8 animate-in fade-in duration-200">
+
+  <!-- Bouton Retour Élégant -->
+  <div>
+    <a
+      routerLink="/courses"
+      class="inline-flex items-center gap-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+    >
+      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+      </svg>
+      <span>Retour à Mes cours & documents</span>
+    </a>
+  </div>
+
+  @if (isLoadingDoc()) {
+    <div class="py-20 text-center space-y-3">
+      <div class="inline-block size-8 animate-spin rounded-full border-3 border-orange-500 border-t-transparent"></div>
+      <p class="text-xs text-neutral-500">Chargement de votre document...</p>
+    </div>
+  } @else if (errorMessage() && !isGenerating()) {
+    <div class="p-6 rounded-2xl border border-red-500/20 bg-red-500/10 text-red-600 dark:text-red-400 text-sm font-medium">
+      {{ errorMessage() }}
+    </div>
+  } @else if (document(); as doc) {
+
+    <!-- =========================================================================
+         VUE 1 : PROCESSUS DE GÉNÉRATION ACTIF (Timeline Stepper Spartan NG Adaptatif)
+         Inspiré directement des standards Spartan NG avec contraste élevé en Light et Dark Mode
+         ========================================================================= -->
+    @if (isGenerating()) {
+      <div class="rounded-3xl border border-neutral-300/80 dark:border-neutral-700/80 bg-white dark:bg-[#18181B] p-6 sm:p-10 shadow-xl backdrop-blur-md space-y-8 select-none animate-in fade-in duration-300">
+        
+        <!-- En-tête Stepper avec onglets fidèles Spartan NG Preview / Activité IA -->
+        <div class="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
+          <div class="flex items-center gap-6">
+            <span class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white border-b-2 border-orange-500 pb-3 -mb-3 inline-flex items-center gap-2">
+              <span>Preview</span>
+              <span class="size-2 rounded-full bg-orange-500 animate-pulse"></span>
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-neutral-500 dark:text-neutral-400 inline-flex items-center gap-1.5">
+              <span>Activité IA</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 font-mono font-bold">{{ questionCount() }} QCM</span>
+            </span>
+          </div>
+
+          <!-- Actions & Pastille statut en direct -->
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              (click)="continueInBackground()"
+              title="Poursuivre la synthèse en tâche de fond et revenir à vos cours"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-neutral-300 dark:border-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+            >
+              <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+              <span>Continuer en arrière-plan</span>
+            </button>
+
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 text-xs font-bold">
+              <svg class="size-3.5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              <span>Traitement en cours</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Corps de la Timeline Stepper Moderne Haute Fidélité (Look Pipeline IA) -->
+        <div class="py-6 px-2 sm:px-6 space-y-4 max-w-xl mx-auto">
+          
+          <!-- Étape 1 : Lecture OCR (Bleu Pastel Épuré) -->
+          <div
+            class="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300"
+            [class.border-blue-500/30]="currentStep() >= 1"
+            [class.bg-blue-500/5]="currentStep() >= 1"
+            [class.dark:bg-blue-500/10]="currentStep() >= 1"
+            [class.border-neutral-200]="currentStep() < 1"
+            [class.dark:border-neutral-800]="currentStep() < 1"
+          >
+            <div
+              class="flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300"
+              [class.border-blue-500/40]="currentStep() >= 1"
+              [class.bg-blue-500/15]="currentStep() >= 1"
+              [class.text-blue-600]="currentStep() >= 1"
+              [class.dark:text-blue-400]="currentStep() >= 1"
+              [class.border-neutral-200]="currentStep() < 1"
+              [class.dark:border-neutral-700]="currentStep() < 1"
+              [class.text-neutral-400]="currentStep() < 1"
+            >
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+              </svg>
+            </div>
+            <div class="text-left flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                  Lecture de {{ getCleanOriginalName(doc) }}
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold border border-blue-500/20">
+                  Étape 1/3
+                </span>
+              </div>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">OCR intelligent multimodal sans perte (Gemini 1.5 Flash)</p>
+            </div>
+          </div>
+
+          <!-- Étape 2 : Exploration Notions Clés (Violet/Indigo Pastel) -->
+          <div
+            class="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300"
+            [class.border-purple-500/30]="currentStep() >= 2"
+            [class.bg-purple-500/5]="currentStep() >= 2"
+            [class.dark:bg-purple-500/10]="currentStep() >= 2"
+            [class.border-neutral-200]="currentStep() < 2"
+            [class.dark:border-neutral-800]="currentStep() < 2"
+          >
+            <div
+              class="flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300"
+              [class.border-purple-500/40]="currentStep() >= 2"
+              [class.bg-purple-500/15]="currentStep() >= 2"
+              [class.text-purple-600]="currentStep() >= 2"
+              [class.dark:text-purple-400]="currentStep() >= 2"
+              [class.border-neutral-200]="currentStep() < 2"
+              [class.dark:border-neutral-700]="currentStep() < 2"
+              [class.text-neutral-400]="currentStep() < 2"
+            >
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <div class="text-left flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                  {{ currentStep() >= 2 ? 'Cartographie de ' + questionCount() + ' notions clés' : 'Détection des notions clés...' }}
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold border border-purple-500/20">
+                  Analyse
+                </span>
+              </div>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Segmentation sémantique et identification des concepts clés</p>
+            </div>
+          </div>
+
+          <!-- Étape 3 : Progression des Lots (Orange Pastel d'Action) -->
+          <div
+            class="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300"
+            [class.border-orange-500/40]="currentStep() >= 3"
+            [class.bg-orange-500/5]="currentStep() >= 3"
+            [class.dark:bg-orange-500/10]="currentStep() >= 3"
+            [class.border-neutral-200]="currentStep() < 3"
+            [class.dark:border-neutral-800]="currentStep() < 3"
+          >
+            <div
+              class="flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300"
+              [class.border-orange-500/40]="currentStep() >= 3"
+              [class.bg-orange-500/15]="currentStep() >= 3"
+              [class.text-orange-600]="currentStep() >= 3"
+              [class.dark:text-orange-400]="currentStep() >= 3"
+              [class.border-neutral-200]="currentStep() < 3"
+              [class.dark:border-neutral-700]="currentStep() < 3"
+              [class.text-neutral-400]="currentStep() < 3"
+            >
+              <svg class="size-5" [class.animate-spin]="currentStep() === 3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </div>
+            <div class="text-left flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">
+                  {{ currentStep() >= 3 ? currentLotStatus() : 'Génération des distracteurs et justifications' }}
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold border border-orange-500/20">
+                  Synthèse IA
+                </span>
+              </div>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Rédaction pédagogique des distracteurs plausibles (Groq Llama-3)</p>
+            </div>
+          </div>
+
+          <!-- Étape 4 : Indexation Finale (Émeraude Pastel) -->
+          <div
+            class="flex items-center gap-4 p-4 rounded-2xl border transition-all duration-300"
+            [class.border-emerald-500/40]="currentStep() >= 4"
+            [class.bg-emerald-500/5]="currentStep() >= 4"
+            [class.dark:bg-emerald-500/10]="currentStep() >= 4"
+            [class.border-neutral-200]="currentStep() < 4"
+            [class.dark:border-neutral-800]="currentStep() < 4"
+          >
+            <div
+              class="flex size-10 shrink-0 items-center justify-center rounded-xl border transition-all duration-300"
+              [class.border-emerald-500/40]="currentStep() >= 4"
+              [class.bg-emerald-500/15]="currentStep() >= 4"
+              [class.text-emerald-600]="currentStep() >= 4"
+              [class.dark:text-emerald-400]="currentStep() >= 4"
+              [class.border-neutral-200]="currentStep() < 4"
+              [class.dark:border-neutral-700]="currentStep() < 4"
+              [class.text-neutral-400]="currentStep() < 4"
+            >
+              <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="text-left flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-bold truncate" [class.text-emerald-600]="currentStep() >= 4" [class.dark:text-emerald-400]="currentStep() >= 4" [class.text-neutral-500]="currentStep() < 4">
+                  {{ currentStep() >= 4 ? 'Synchronisation complétée avec succès' : 'Indexation en base' }}
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                  Prêt
+                </span>
+              </div>
+              <p class="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">Paquet de {{ questionCount() }} QCMs prêt pour révision et bilan</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Jauge d'Avancement Dynamique Fine -->
+        <div class="space-y-2 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+          <div class="flex items-center justify-between text-xs font-semibold text-neutral-600 dark:text-neutral-400 font-mono">
+            <span>Progression du modèle</span>
+            <span class="text-orange-600 dark:text-orange-400 font-bold">{{ progressPercent() }}%</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
+            <div
+              class="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-500 rounded-full"
+              [style.width.%]="progressPercent()"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Bouton Continuer en arrière-plan discret -->
+        <div class="pt-2 flex justify-center">
+          <button
+            type="button"
+            (click)="continueInBackground()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+          >
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+            </svg>
+            <span>Quitter cet écran et poursuivre la génération en arrière-plan</span>
+          </button>
+        </div>
+
+      </div>
+
+    } @else {
+
+      <!-- =========================================================================
+           VUE 2 : FORMULAIRE DE CONFIGURATION DE L'ENTRAÎNEMENT (Pleine Page)
+           ========================================================================= -->
+
+      <!-- Carte Récapitulative du Document Source -->
+      <div class="rounded-3xl border border-neutral-300 dark:border-neutral-700/80 bg-white dark:bg-[#1a1a1e] p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          
+          <div class="flex items-center gap-4">
+            <div class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+              <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-orange-500">
+                Document source prêt
+              </span>
+              <h2 class="text-lg font-bold text-neutral-900 dark:text-neutral-100 truncate" [title]="getCleanTitle(doc)">
+                {{ getCleanTitle(doc) }}
+              </h2>
+              <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                {{ formatBytes(doc.fileSize) }} • {{ getCleanOriginalName(doc) }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Quota Badge -->
+          <div class="flex items-center gap-2 self-start sm:self-center px-3 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs font-semibold text-neutral-700 dark:text-neutral-300 shrink-0">
+            <span class="size-2 rounded-full bg-orange-500"></span>
+            <span>Quota : {{ authService.currentUser()?.remainingDailyGenerations ?? 5 }} / {{ authService.currentUser()?.dailyLimit ?? 5 }} restants</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Corps du Formulaire Immersif -->
+      <div class="rounded-3xl border border-neutral-300 dark:border-neutral-700/80 bg-white dark:bg-[#1a1a1e] p-6 sm:p-8 shadow-sm space-y-8">
+        
+        <!-- =========================================================================
+             A. SI RECUEIL DE QCMs DÉTECTÉ AUTOMATIQUEMENT (Annales / Examens)
+             ========================================================================= -->
+        @if (isExistingMcqDetected() && detectedQuestionCount() > 0) {
+          
+          <div class="rounded-3xl border border-amber-500/40 bg-amber-500/5 dark:bg-amber-500/10 p-5 sm:p-6 space-y-5 animate-in fade-in duration-300">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <div class="flex size-11 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 shrink-0">
+                  <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base font-extrabold text-neutral-900 dark:text-white">
+                      {{ detectedQuestionCount() }} QCMs détectés dans ce document
+                    </h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--brand-highlight)]/20 text-[var(--brand-highlight-text)] border border-[var(--brand-highlight)]/40">
+                      @if (sourceType() === 'EXISTING_MCQ_WITH_ANSWERS_AND_EXPLANATIONS') {
+                        Corrigé & explications inclus
+                      } @else if (sourceType() === 'EXISTING_MCQ_WITH_ANSWERS') {
+                        Corrigé officiel identifié
+                      } @else {
+                        Questions brutes sans corrigé
+                      }
+                    </span>
+                  </div>
+                  <p class="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                    Notre moteur a identifié un recueil d'examen déjà rédigé. Choisissez comment vous souhaitez vous entraîner :
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                (click)="setSourceType('COURSE_MATERIAL')"
+                class="text-xs font-semibold text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 underline shrink-0 cursor-pointer"
+              >
+                Passer en mode cours libre
+              </button>
+            </div>
+
+            <!-- 2 Options Claires de Traitement -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              
+              <!-- Option 1 : Extraire l'intégralité -->
+              <button
+                type="button"
+                (click)="setExtractionChoice('ALL')"
+                class="relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                [class.border-orange-500]="extractionChoice() === 'ALL'"
+                [class.bg-orange-500/10]="extractionChoice() === 'ALL'"
+                [class.dark:bg-orange-500/15]="extractionChoice() === 'ALL'"
+                [class.border-neutral-200]="extractionChoice() !== 'ALL'"
+                [class.dark:border-neutral-700]="extractionChoice() !== 'ALL'"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-neutral-900 dark:text-white">
+                      Extraire et résoudre l'intégralité du recueil
+                    </span>
+                    <span class="font-mono text-xs font-black text-orange-500">
+                      {{ detectedQuestionCount() }} QCMs
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                    Indexation exhaustive de toutes les questions du document pour une révision intégrale.
+                  </p>
+                </div>
+                @if (extractionChoice() === 'ALL') {
+                  <div class="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-orange-600 dark:text-orange-400">
+                    <svg class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    <span>Mode complet sélectionné</span>
+                  </div>
+                }
+              </button>
+
+              <!-- Option 2 : Tirer un échantillon aléatoire -->
+              <div
+                class="relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all"
+                [class.border-orange-500]="extractionChoice() === 'SAMPLE'"
+                [class.bg-orange-500/10]="extractionChoice() === 'SAMPLE'"
+                [class.dark:bg-orange-500/15]="extractionChoice() === 'SAMPLE'"
+                [class.border-neutral-200]="extractionChoice() !== 'SAMPLE'"
+                [class.dark:border-neutral-700]="extractionChoice() !== 'SAMPLE'"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between cursor-pointer" (click)="setExtractionChoice('SAMPLE')">
+                    <span class="text-xs font-bold text-neutral-900 dark:text-white">
+                      Tirer un échantillon aléatoire ciblé
+                    </span>
+                    <span class="font-mono text-xs font-black text-orange-500">
+                      {{ questionCount() }} QCMs
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                    Sélectionne un nombre réduit de questions aléatoires pour un galop d'essai rapide.
+                  </p>
+
+                  <!-- Sélecteur de volume d'échantillon -->
+                  <div class="flex items-center gap-2 pt-1.5">
+                    @for (count of [20, 30, 50]; track count) {
+                      <button
+                        type="button"
+                        (click)="setExtractionChoice('SAMPLE'); setSampleSize(count)"
+                        class="px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer"
+                        [class.bg-orange-500]="extractionChoice() === 'SAMPLE' && sampleSize() === count"
+                        [class.text-white]="extractionChoice() === 'SAMPLE' && sampleSize() === count"
+                        [class.bg-neutral-200]="!(extractionChoice() === 'SAMPLE' && sampleSize() === count)"
+                        [class.dark:bg-neutral-700]="!(extractionChoice() === 'SAMPLE' && sampleSize() === count)"
+                        [class.text-neutral-700]="!(extractionChoice() === 'SAMPLE' && sampleSize() === count)"
+                        [class.dark:text-neutral-300]="!(extractionChoice() === 'SAMPLE' && sampleSize() === count)"
+                      >
+                        {{ count }} QCMs
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        } @else {
+
+          <!-- =========================================================================
+               B. SI SUPPORT DE COURS STANDARD (Texte continu, polycopiés, diapos)
+               ========================================================================= -->
+
+          <!-- SECTION 1 : TYPE DE SUPPORT DOCUMENTAIRE -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+              1. Nature du document importé
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              
+              <!-- Type A : Support de cours -->
+              <button
+                type="button"
+                (click)="setSourceType('COURSE_MATERIAL')"
+                class="relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                [class.border-orange-500]="sourceType() === 'COURSE_MATERIAL'"
+                [class.bg-orange-500/5]="sourceType() === 'COURSE_MATERIAL'"
+                [class.dark:bg-orange-500/10]="sourceType() === 'COURSE_MATERIAL'"
+                [class.border-neutral-200]="sourceType() !== 'COURSE_MATERIAL'"
+                [class.dark:border-neutral-700]="sourceType() !== 'COURSE_MATERIAL'"
+              >
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex size-9 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+                      <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    </div>
+                    @if (sourceType() === 'COURSE_MATERIAL') {
+                      <span class="size-2 rounded-full bg-orange-500"></span>
+                    }
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                      Support de cours
+                    </h4>
+                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed mt-0.5">
+                      Polycopié ou diapos. L'IA invente les questions, les 4 choix et rédige les justifications de A à Z.
+                    </p>
+                  </div>
+                </div>
+              </button>
+
+              <!-- Type B : Annales sans corrigé -->
+              <button
+                type="button"
+                (click)="setSourceType('EXISTING_MCQ_WITHOUT_ANSWERS')"
+                class="relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                [class.border-orange-500]="sourceType() === 'EXISTING_MCQ_WITHOUT_ANSWERS'"
+                [class.bg-orange-500/5]="sourceType() === 'EXISTING_MCQ_WITHOUT_ANSWERS'"
+                [class.dark:bg-orange-500/10]="sourceType() === 'EXISTING_MCQ_WITHOUT_ANSWERS'"
+                [class.border-neutral-200]="sourceType() !== 'EXISTING_MCQ_WITHOUT_ANSWERS'"
+                [class.dark:border-neutral-700]="sourceType() !== 'EXISTING_MCQ_WITHOUT_ANSWERS'"
+              >
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex size-9 items-center justify-center rounded-xl bg-neutral-200/80 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700">
+                      <svg class="size-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                      </svg>
+                    </div>
+                    @if (sourceType() === 'EXISTING_MCQ_WITHOUT_ANSWERS') {
+                      <span class="size-2 rounded-full bg-orange-500"></span>
+                    }
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                      Annales sans corrigé
+                    </h4>
+                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed mt-0.5">
+                      Ancien examen. L'OCR extrait les questions existantes, l'IA les résout et apporte l'explication.
+                    </p>
+                  </div>
+                </div>
+              </button>
+
+              <!-- Type C : Annales avec corrigé -->
+              <button
+                type="button"
+                (click)="setSourceType('EXISTING_MCQ_WITH_ANSWERS')"
+                class="relative flex flex-col justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                [class.border-orange-500]="sourceType() === 'EXISTING_MCQ_WITH_ANSWERS'"
+                [class.bg-orange-500/5]="sourceType() === 'EXISTING_MCQ_WITH_ANSWERS'"
+                [class.dark:bg-orange-500/10]="sourceType() === 'EXISTING_MCQ_WITH_ANSWERS'"
+                [class.border-neutral-200]="sourceType() !== 'EXISTING_MCQ_WITH_ANSWERS'"
+                [class.dark:border-neutral-700]="sourceType() !== 'EXISTING_MCQ_WITH_ANSWERS'"
+              >
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex size-9 items-center justify-center rounded-xl bg-neutral-200/80 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700">
+                      <svg class="size-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                      </svg>
+                    </div>
+                    @if (sourceType() === 'EXISTING_MCQ_WITH_ANSWERS') {
+                      <span class="size-2 rounded-full bg-orange-500"></span>
+                    }
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                      Annales avec corrigé
+                    </h4>
+                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed mt-0.5">
+                      Examen avec réponses officielles. L'IA valide et enrichit d'explications pédagogiques détaillées.
+                    </p>
+                  </div>
+                </div>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- SECTION 2 : VOLUME DE QCM (20 à 300 Questions) -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+                2. Nombre de questions à générer
+              </label>
+              <span class="text-sm font-extrabold text-orange-500">
+                {{ questionCount() }} QCMs
+              </span>
+            </div>
+
+            <!-- Presets rapides -->
+            <div class="flex flex-wrap items-center gap-2">
+              @for (count of [20, 30, 50, 100, 150, 200, 300]; track count) {
+                <button
+                  type="button"
+                  (click)="setQuestionCount(count)"
+                  class="px-3 py-1 rounded-xl text-xs font-bold transition-all"
+                  [class.bg-neutral-900]="questionCount() === count"
+                  [class.text-white]="questionCount() === count"
+                  [class.dark:bg-neutral-100]="questionCount() === count"
+                  [class.dark:text-neutral-900]="questionCount() === count"
+                  [class.bg-neutral-100]="questionCount() !== count"
+                  [class.text-neutral-700]="questionCount() !== count"
+                  [class.dark:bg-neutral-800]="questionCount() !== count"
+                  [class.dark:text-neutral-300]="questionCount() !== count"
+                >
+                  {{ count }}
+                </button>
+              }
+            </div>
+
+            <!-- Slider interactif -->
+            <div class="pt-2">
+              <input
+                type="range"
+                min="20"
+                max="300"
+                step="5"
+                [ngModel]="questionCount()"
+                (ngModelChange)="setQuestionCount($event)"
+                class="w-full h-2 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none cursor-pointer accent-orange-500"
+              />
+              <div class="flex justify-between text-[10px] text-neutral-500 mt-1">
+                <span>20 questions (rapide)</span>
+                <span>100 questions (approfondi)</span>
+                <span>300 questions (exhaustif)</span>
+              </div>
+            </div>
+
+            <!-- Note explicative sur le batching sans coupure avec icône SVG vectorielle fine -->
+            <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 text-[11px] text-neutral-600 dark:text-neutral-400">
+              <svg class="size-4 shrink-0 text-amber-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v1.75m0 0a3 3 0 006 0z" />
+              </svg>
+              <p>
+                <strong class="text-neutral-900 dark:text-neutral-100 font-bold">Génération par lots :</strong> Au-delà de 30 QCMs, notre moteur découpe automatiquement la synthèse en lots de 25 questions pour garantir zéro coupure et une qualité pédagogique constante.
+              </p>
+            </div>
+          </div>
+
+        }
+
+        <!-- SECTION 3 : NIVEAU DE DIFFICULTÉ -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+            3. Niveau d'exigence
+          </label>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            @for (level of difficultyLevels; track level.id) {
+              <button
+                type="button"
+                (click)="setDifficulty(level.id)"
+                class="p-3 rounded-2xl border text-left transition-all"
+                [class.border-orange-500]="difficulty() === level.id"
+                [class.bg-orange-500/5]="difficulty() === level.id"
+                [class.border-neutral-200]="difficulty() !== level.id"
+                [class.dark:border-neutral-700]="difficulty() !== level.id"
+              >
+                <p class="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                  {{ level.label }}
+                </p>
+                <p class="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+                  {{ level.desc }}
+                </p>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- SECTION 4 : TITRE & FOCUS OPTIONNEL -->
+        <div class="space-y-3">
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
+            4. Titre ou chapitre ciblé (optionnel)
+          </label>
+          <input
+            type="text"
+            [ngModel]="topic()"
+            (ngModelChange)="topic.set($event)"
+            placeholder="Ex : Semaines 1 à 3, Chapitre 4 : Gestion des risques..."
+            class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 text-xs text-neutral-800 dark:text-neutral-200 focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
+          />
+        </div>
+
+        <!-- BOUTON D'ACTION PRINCIPAL : CTA ORANGE SCREWFAST (1 seul bouton plein par écran) -->
+        <div class="pt-4 border-t border-neutral-200 dark:border-neutral-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <a
+            routerLink="/courses"
+            class="text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:underline"
+          >
+            Annuler
+          </a>
+
+          <button
+            type="button"
+            (click)="launchGeneration()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white font-bold text-sm shadow-md active:scale-98 transition-all cursor-pointer"
+          >
+            <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Lancer la génération IA ({{ questionCount() }} QCMs)</span>
+          </button>
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+</div>

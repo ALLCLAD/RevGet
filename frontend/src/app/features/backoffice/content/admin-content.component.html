@@ -1,0 +1,124 @@
+<div class="space-y-6 animate-in fade-in duration-200">
+  
+  <!-- En-tête -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+    <div>
+      <p class="text-xs font-semibold text-neutral-400 dark:text-neutral-500">
+        Administration • Supports & Questionnaires
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight mt-0.5">
+        Contenus & QCMs
+      </h1>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        class="inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white text-xs font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
+      >
+        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+        </svg>
+        <span>Ajouter un cours</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et filtres de types -->
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+    <!-- Champ de recherche -->
+    <div class="relative flex-1 max-w-md">
+      <svg class="size-4 absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher par titre de cours, matière ou tag..."
+        class="w-full pl-11 pr-4 py-2.5 bg-white dark:bg-[#1F1F23] text-xs text-neutral-800 dark:text-neutral-200 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 shadow-2xs focus:border-orange-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Onglets de types -->
+    <div class="inline-flex rounded-2xl bg-white dark:bg-[#1F1F23] p-1 border border-neutral-200/80 dark:border-neutral-800 shadow-2xs">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          (click)="selectedTab.set(tab.id)"
+          [class.bg-neutral-900]="selectedTab() === tab.id"
+          [class.text-white]="selectedTab() === tab.id"
+          [class.dark:bg-white]="selectedTab() === tab.id"
+          [class.dark:text-neutral-900]="selectedTab() === tab.id"
+          [class.shadow-xs]="selectedTab() === tab.id"
+          [class.text-neutral-500]="selectedTab() !== tab.id"
+          [class.dark:text-neutral-400]="selectedTab() !== tab.id"
+          class="rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Table des contenus -->
+  <div class="bg-white dark:bg-[#1F1F23] rounded-3xl border border-neutral-200/70 dark:border-neutral-800 shadow-[0_6px_24px_-6px_rgba(0,0,0,0.05)] overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 uppercase font-bold text-[10px] tracking-wider">
+          <tr>
+            <th class="px-5 py-3">Document / QCM</th>
+            <th class="px-5 py-3">Type</th>
+            <th class="px-5 py-3">Questions</th>
+            <th class="px-5 py-3">Date d'ingestion</th>
+            <th class="px-5 py-3">Statut</th>
+            <th class="px-5 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800 text-neutral-700 dark:text-neutral-300">
+          @for (item of filteredItems(); track item.id) {
+            <tr class="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/40 transition-colors">
+              <td class="px-5 py-3.5 font-semibold text-neutral-900 dark:text-neutral-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="size-7 rounded-lg bg-orange-500/10 text-[#FF5A1F] flex items-center justify-center">
+                    @if (item.kind === 'pdf') {
+                      <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                    } @else {
+                      <svg class="size-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                      </svg>
+                    }
+                  </span>
+                  <span>{{ item.title }}</span>
+                </div>
+              </td>
+              <td class="px-5 py-3.5">{{ item.type }}</td>
+              <td class="px-5 py-3.5 font-mono">{{ item.questionsCount }}</td>
+              <td class="px-5 py-3.5 text-neutral-500">{{ item.createdAt }}</td>
+              <td class="px-5 py-3.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                  {{ item.status }}
+                </span>
+              </td>
+              <td class="px-5 py-3.5 text-right">
+                <button type="button" class="text-neutral-400 hover:text-[#FF5A1F] font-bold p-1">
+                  Détails
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-5 py-12 text-center text-neutral-400">
+                Aucun document ou questionnaire trouvé dans cette catégorie.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

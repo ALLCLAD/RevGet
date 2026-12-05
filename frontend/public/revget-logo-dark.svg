@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 226" fill="none">
+  <!-- Barres obliques et flèche officielles ScrewFast en ambre #F59E0B -->
+  <rect width="78.937" height="18.485" x="269" y="154.911" fill="#F59E0B" rx="9.242" transform="rotate(-43.075 269 154.911)"/>
+  <rect width="78.937" height="18.485" x="319" y="154.911" fill="#F59E0B" rx="9.242" transform="rotate(-43.075 319 154.911)"/>
+  <rect width="78.937" height="18.485" x="369.285" y="154.911" fill="#F59E0B" rx="9.242" transform="rotate(-43.075 369.285 154.911)"/>
+  <rect width="28.464" height="18.485" x="419.57" y="154.911" fill="#F59E0B" rx="9.242" transform="rotate(-43.075 419.57 154.911)"/>
+  <path fill="#F59E0B" d="M499.804 128.068c7.03 2.636 6.885 12.63-.219 15.061l-18.951 6.483c-5.238 1.792-10.669-2.15-10.589-7.686l.196-13.514c.081-5.535 5.624-9.318 10.808-7.374l18.755 7.03Z"/>
+  <!-- Typographie RevGet (Plus Jakarta Sans 900) -->
+  <style>
+    .revget-logo-text {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+  </style>
+  <text class="revget-logo-text" x="55" y="95" font-size="115" fill="#FFFFFF">Rev</text>
+  <text class="revget-logo-text" x="25" y="210" font-size="115" fill="#FFFFFF">Get</text>
+</svg>

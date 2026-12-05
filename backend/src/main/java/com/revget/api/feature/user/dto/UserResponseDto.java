@@ -14,8 +14,12 @@ public record UserResponseDto(
     long xpTotal,
     int currentLevel,
     Role role,
-    Instant createdAt
+    Instant createdAt,
+    int remainingDailyGenerations,
+    int dailyLimit
 ) {
+    public static final int DEFAULT_DAILY_LIMIT = 5;
+
     public static UserResponseDto fromEntity(User user) {
         return new UserResponseDto(
             user.getPublicId(),
@@ -25,7 +29,9 @@ public record UserResponseDto(
             user.getXpTotal(),
             user.getCurrentLevel(),
             user.getRole(),
-            user.getCreatedAt()
+            user.getCreatedAt(),
+            user.getRemainingGenerations(DEFAULT_DAILY_LIMIT),
+            DEFAULT_DAILY_LIMIT
         );
     }
 }

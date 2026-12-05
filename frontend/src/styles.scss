@@ -2,6 +2,46 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+// Tokens Tri-Colores Officiels ScrewFast (context.md Section 5)
+:root {
+  --brand-action: #FA5A15;
+  --brand-action-hover: #EA580C;
+  --brand-action-soft: rgba(250, 90, 21, 0.12);
+  --brand-highlight: #EAB308;
+  --brand-highlight-text: #A16207;
+  --brand-highlight-soft: rgba(234, 179, 8, 0.14);
+}
+
+:where(.dark, .dark *),
+.dark {
+  --brand-action: #FF6320;
+  --brand-action-hover: #FF783D;
+  --brand-action-soft: rgba(255, 99, 32, 0.16);
+  --brand-highlight: #FACC15;
+  --brand-highlight-text: #FDE047;
+  --brand-highlight-soft: rgba(250, 204, 21, 0.15);
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+// Masque organique d'arrondi inversé pour la feuille de contenu Private Layout
+// Calibré sur bg-neutral-200 (#e5e5e5) en clair et dark:bg-neutral-800 (#262626) en sombre (ScrewFast context.md)
+.organic-corner-left {
+  background: radial-gradient(circle at 100% 100%, transparent 23.5px, #e5e5e5 24px);
+}
+
+.organic-corner-right {
+  background: radial-gradient(circle at 0% 100%, transparent 23.5px, #e5e5e5 24px);
+}
+
+:where(.dark, .dark *) .organic-corner-left,
+.dark .organic-corner-left {
+  background: radial-gradient(circle at 100% 100%, transparent 23.5px, #262626 24px);
+}
+
+:where(.dark, .dark *) .organic-corner-right,
+.dark .organic-corner-right {
+  background: radial-gradient(circle at 0% 100%, transparent 23.5px, #262626 24px);
 }

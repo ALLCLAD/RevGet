@@ -1,0 +1,125 @@
+<div class="space-y-6 animate-in fade-in duration-200">
+  
+  <!-- En-tête -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+    <div>
+      <p class="text-xs font-semibold text-neutral-400 dark:text-neutral-500">
+        Administration • Comptes Utilisateurs
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight mt-0.5">
+        Membres & Rôles
+      </h1>
+    </div>
+
+    <!-- Badge compteur -->
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-[#1F1F23] border border-neutral-200/80 dark:border-neutral-800 text-xs font-bold text-neutral-700 dark:text-neutral-300 shadow-2xs">
+      <span class="size-2 rounded-full bg-emerald-500"></span>
+      <span>{{ members().length }} utilisateur(s)</span>
+    </div>
+  </div>
+
+  <!-- Barre de recherche et filtres de rôles -->
+  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+    <!-- Champ de recherche -->
+    <div class="relative flex-1 max-w-md">
+      <svg class="size-4 absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Rechercher par nom, prénom ou email..."
+        class="w-full pl-11 pr-4 py-2.5 bg-white dark:bg-[#1F1F23] text-xs text-neutral-800 dark:text-neutral-200 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 shadow-2xs focus:border-orange-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Filtres Rôle -->
+    <div class="inline-flex rounded-2xl bg-white dark:bg-[#1F1F23] p-1 border border-neutral-200/80 dark:border-neutral-800 shadow-2xs">
+      @for (filter of roleFilters; track filter.id) {
+        <button
+          type="button"
+          (click)="selectedRole.set(filter.id)"
+          [class.bg-neutral-900]="selectedRole() === filter.id"
+          [class.text-white]="selectedRole() === filter.id"
+          [class.dark:bg-white]="selectedRole() === filter.id"
+          [class.dark:text-neutral-900]="selectedRole() === filter.id"
+          [class.shadow-xs]="selectedRole() === filter.id"
+          [class.text-neutral-500]="selectedRole() !== filter.id"
+          [class.dark:text-neutral-400]="selectedRole() !== filter.id"
+          class="rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Table des membres -->
+  <div class="bg-white dark:bg-[#1F1F23] rounded-3xl border border-neutral-200/70 dark:border-neutral-800 shadow-[0_6px_24px_-6px_rgba(0,0,0,0.05)] overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-neutral-50 dark:bg-neutral-800/60 border-b border-neutral-200 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 uppercase font-bold text-[10px] tracking-wider">
+          <tr>
+            <th class="px-5 py-3">Étudiant / Compte</th>
+            <th class="px-5 py-3">Rôle</th>
+            <th class="px-5 py-3">Progression</th>
+            <th class="px-5 py-3">Inscription</th>
+            <th class="px-5 py-3">Statut</th>
+            <th class="px-5 py-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800 text-neutral-700 dark:text-neutral-300">
+          @for (member of filteredMembers(); track member.id) {
+            <tr class="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/40 transition-colors">
+              <td class="px-5 py-3.5">
+                <div class="flex items-center gap-3">
+                  <div class="size-8 rounded-full bg-[#FF5A1F]/15 text-[#FF5A1F] flex items-center justify-center font-bold text-xs shrink-0">
+                    {{ member.fullName.charAt(0) }}
+                  </div>
+                  <div>
+                    <p class="font-bold text-neutral-900 dark:text-neutral-100 leading-tight">{{ member.fullName }}</p>
+                    <p class="text-[11px] text-neutral-500">{{ member.email }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-5 py-3.5">
+                @if (member.role === 'ADMIN') {
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
+                    ADMIN
+                  </span>
+                } @else {
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300">
+                    ÉTUDIANT
+                  </span>
+                }
+              </td>
+              <td class="px-5 py-3.5">
+                <span class="font-bold text-neutral-900 dark:text-neutral-100">Niv. {{ member.level }}</span>
+                <span class="text-neutral-400 text-[11px] ml-1.5">({{ member.xp }} XP)</span>
+              </td>
+              <td class="px-5 py-3.5 text-neutral-500">{{ member.joinedAt }}</td>
+              <td class="px-5 py-3.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <span class="size-1.5 rounded-full bg-emerald-500"></span>
+                  Actif
+                </span>
+              </td>
+              <td class="px-5 py-3.5 text-right">
+                <button type="button" class="text-neutral-400 hover:text-purple-600 dark:hover:text-purple-400 font-bold p-1">
+                  Éditer
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-5 py-12 text-center text-neutral-400">
+                Aucun membre trouvé correspondant aux critères.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

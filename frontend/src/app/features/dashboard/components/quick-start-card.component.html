@@ -1,0 +1,114 @@
+<div class="bg-white dark:bg-[#18181B] rounded-3xl border border-neutral-200 dark:border-neutral-800/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-5 transition-colors">
+
+  <!-- Zone de glisser-déposer de PDF -->
+  <div
+    class="relative group rounded-2xl border-2 border-dashed border-neutral-300 dark:border-neutral-700/80 hover:border-neutral-900 dark:hover:border-neutral-300 bg-neutral-50/50 dark:bg-neutral-900/40 p-6 sm:p-8 text-center transition-all cursor-pointer"
+    [class.border-neutral-900]="isDragging()"
+    [class.dark:border-neutral-100]="isDragging()"
+    [class.bg-neutral-100]="isDragging()"
+    [class.dark:bg-neutral-800]="isDragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()"
+  >
+    <input
+      #fileInput
+      type="file"
+      accept=".pdf,.docx,.txt"
+      class="hidden"
+      (change)="onFileSelected($event)"
+    />
+
+    @if (!selectedFile()) {
+      <div class="flex flex-col items-center justify-center gap-2.5">
+        <div class="size-11 rounded-2xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-neutral-700 dark:text-neutral-300 group-hover:scale-105 transition-transform">
+          <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+          </svg>
+        </div>
+        <div class="space-y-0.5">
+          <p class="text-sm font-semibold text-neutral-950 dark:text-white">
+            Déposez un cours pour générer un entraînement QCM
+          </p>
+          <p class="text-xs text-neutral-500 dark:text-neutral-400">
+            Glissez-déposez un fichier (PDF, DOCX, TXT) ou <span class="underline underline-offset-2 font-medium text-neutral-900 dark:text-neutral-200">parcourez votre ordinateur</span>
+          </p>
+        </div>
+      </div>
+    } @else {
+      <div class="flex items-center justify-between gap-3 bg-white dark:bg-neutral-900 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="size-9 rounded-lg bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200 shrink-0">
+            <svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div class="text-left min-w-0">
+            <p class="text-xs font-semibold text-neutral-900 dark:text-white truncate">
+              {{ selectedFile()?.name }}
+            </p>
+            <p class="text-[11px] text-neutral-500 dark:text-neutral-400">
+              {{ formatFileSize(selectedFile()?.size || 0) }}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          (click)="$event.stopPropagation(); removeFile()"
+          class="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          title="Retirer le fichier"
+        >
+          <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- Bas de carte : Sélecteur segmenté monochrome & Bouton primaire contrasté -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+    
+    <!-- Sélecteur segmenté monochrome -->
+    <div class="inline-flex items-center bg-neutral-100 dark:bg-neutral-900/90 p-1 rounded-xl border border-neutral-200/80 dark:border-neutral-800">
+      @for (mode of modes; track mode.id) {
+        <button
+          type="button"
+          (click)="setVolume(mode.id)"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all"
+          [class.bg-white]="selectedVolume() === mode.id"
+          [class.dark:bg-[#18181B]]="selectedVolume() === mode.id"
+          [class.text-neutral-950]="selectedVolume() === mode.id"
+          [class.dark:text-white]="selectedVolume() === mode.id"
+          [class.font-semibold]="selectedVolume() === mode.id"
+          [class.shadow-2xs]="selectedVolume() === mode.id"
+          [class.text-neutral-600]="selectedVolume() !== mode.id"
+          [class.dark:text-neutral-400]="selectedVolume() !== mode.id"
+        >
+          {{ mode.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Bouton primaire Orange d'Action ScrewFast (Unique bouton plein Orange du Dashboard) -->
+    <button
+      type="button"
+      (click)="generate()"
+      [disabled]="isProcessing()"
+      class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[var(--brand-action)] hover:bg-[var(--brand-action-hover)] text-white font-semibold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all active:scale-[0.98] disabled:opacity-50"
+    >
+      @if (isProcessing()) {
+        <div class="size-4 rounded-full border-2 border-white border-t-transparent animate-spin"></div>
+        <span>Génération {{ selectedVolume() }} QCMs...</span>
+      } @else {
+        <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+        <span>Générer instantanément</span>
+      }
+    </button>
+
+  </div>
+
+</div>

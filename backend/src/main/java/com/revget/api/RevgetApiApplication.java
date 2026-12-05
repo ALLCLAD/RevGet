@@ -13,6 +13,12 @@ public class RevgetApiApplication {
 			Dotenv dotenv = Dotenv.configure()
 					.ignoreIfMissing()
 					.load();
+			if (dotenv.entries().isEmpty()) {
+				dotenv = Dotenv.configure()
+						.directory("./backend")
+						.ignoreIfMissing()
+						.load();
+			}
 			dotenv.entries().forEach(entry -> {
 				if (System.getProperty(entry.getKey()) == null && System.getenv(entry.getKey()) == null) {
 					System.setProperty(entry.getKey(), entry.getValue());

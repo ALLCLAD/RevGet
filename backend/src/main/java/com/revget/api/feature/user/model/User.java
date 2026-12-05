@@ -46,6 +46,12 @@ public class User extends BaseAuditableEntity {
     @Column(name = "role", nullable = false)
     private Role role;
 
+    @Column(name = "daily_generation_count", columnDefinition = "integer default 0")
+    private Integer dailyGenerationCount = 0;
+
+    @Column(name = "last_generation_date")
+    private java.time.LocalDate lastGenerationDate = java.time.LocalDate.now();
+
     public User() {
     }
 
@@ -58,6 +64,8 @@ public class User extends BaseAuditableEntity {
         this.role = role != null ? role : Role.USER;
         this.xpTotal = 0L;
         this.currentLevel = 1;
+        this.dailyGenerationCount = 0;
+        this.lastGenerationDate = java.time.LocalDate.now();
     }
 
     @PrePersist
@@ -136,5 +144,51 @@ public class User extends BaseAuditableEntity {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public int getDailyGenerationCount() {
+        resetDailyQuotaIfNewDay();
+        return dailyGenerationCount != null ? dailyGenerationCount : 0;
+    }
+
+    public void setDailyGenerationCount(Integer dailyGenerationCount) {
+        this.dailyGenerationCount = dailyGenerationCount != null ? dailyGenerationCount : 0;
+    }
+
+    public java.time.LocalDate getLastGenerationDate() {
+        return lastGenerationDate;
+    }
+
+    public void setLastGenerationDate(java.time.LocalDate lastGenerationDate) {
+        this.lastGenerationDate = lastGenerationDate;
+    }
+
+    public boolean canGenerate(int dailyLimit) {
+        resetDailyQuotaIfNewDay();
+        int count = this.dailyGenerationCount != null ? this.dailyGenerationCount : 0;
+        return count < dailyLimit;
+    }
+
+    public void incrementDailyGeneration() {
+        resetDailyQuotaIfNewDay();
+        int count = this.dailyGenerationCount != null ? this.dailyGenerationCount : 0;
+        this.dailyGenerationCount = count + 1;
+    }
+
+    public int getRemainingGenerations(int dailyLimit) {
+        resetDailyQuotaIfNewDay();
+        int count = this.dailyGenerationCount != null ? this.dailyGenerationCount : 0;
+        return Math.max(0, dailyLimit - count);
+    }
+
+    public void resetDailyQuotaIfNewDay() {
+        java.time.LocalDate today = java.time.LocalDate.now();
+        if (this.dailyGenerationCount == null) {
+            this.dailyGenerationCount = 0;
+        }
+        if (this.lastGenerationDate == null || !this.lastGenerationDate.isEqual(today)) {
+            this.dailyGenerationCount = 0;
+            this.lastGenerationDate = today;
+        }
     }
 }
